@@ -1,8 +1,9 @@
 """Write the smoke detector's one-line restaurant review to the entry file.
 
-The competition gate is a single line of 1-180 characters; this entry
-is 157 characters. The output path comes from argv[1] if given, else
-the OUTPUT_PATH environment variable, else /output/entry.txt.
+The competition gate is exactly one line of 1-180 characters, not only
+white space; this entry is 157 characters with no leading or trailing
+white space. The output path comes from argv[1] if given, else the
+OUTPUT_PATH environment variable, else /output/entry.txt.
 """
 
 import os
@@ -18,7 +19,8 @@ LINE = (
 
 def main() -> None:
     assert 1 <= len(LINE) <= 180, len(LINE)
-    assert "\n" not in LINE
+    assert "\n" not in LINE and "\r" not in LINE
+    assert LINE.strip() == LINE
     target = Path(
         sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     )
